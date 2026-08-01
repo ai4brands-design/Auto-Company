@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="A local-first, zero-integration incident review kit for small AI product teams.">
+    <title>AI Spend Incident Kit — Founding Intent</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to offer</a>
+    <header class="status-bar" aria-label="Release status">
+      <span>Experiment ASIK-FOUNDING-01</span>
+      <strong>Packaged locally — not deployed</strong>
+    </header>
+
+    <main id="main">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">A 30-minute, blame-free control room</p>
+          <h1 id="hero-title">The AI bill jumped.<br>Make the next move legible.</h1>
+          <p class="lede">A local Markdown + CSV kit for 2–20 person AI teams. Turn one messy cost incident into named assumptions, owners, deadlines, and proof of closure.</p>
+          <ul class="constraint-line" aria-label="Product constraints">
+            <li>Zero integration</li>
+            <li>Zero API keys</li>
+            <li>Zero uploads</li>
+            <li>One meeting</li>
+          </ul>
+          <a class="button button-primary" href="#intent">Test the price — USD 49</a>
+        </div>
+        <aside class="price-stamp" aria-label="Founding edition price: 49 US dollars">
+          <span>Founding edition</span>
+          <strong><sup>$</sup>49</strong>
+          <span>one time / intent only</span>
+        </aside>
+      </section>
+
+      <section class="ledger-grid" aria-labelledby="outcome-title">
+        <div>
+          <p class="section-number">01 / Outcome</p>
+          <h2 id="outcome-title">Leave the room with a record that can move.</h2>
+        </div>
+        <div class="deliverables">
+          <p>Not another dashboard. Six plain files your team can read, edit, diff, and use the same day.</p>
+          <ol>
+            <li><span>01</span>30-minute facilitator guide</li>
+            <li><span>02</span>Incident intake sheet</li>
+            <li><span>03</span>Cost-driver map</li>
+            <li><span>04</span>Owner + action register</li>
+            <li><span>05</span>One-page executive summary</li>
+            <li><span>06</span>Clearly fictional completed example</li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="boundary" aria-labelledby="boundary-title">
+        <div class="boundary-callout">
+          <span aria-hidden="true">DO NOT FEED THE MACHINE</span>
+        </div>
+        <div>
+          <p class="section-number">02 / Honest boundary</p>
+          <h2 id="boundary-title">Organize what your team already knows. Nothing more.</h2>
+          <p>This kit does not access a provider account, check a bill, attribute spend, prove provenance, perform an audit, or guarantee savings. Never post usage, billing, customer, account, project, invoice, credential, screenshot, export, or log data in the public intent issue.</p>
+        </div>
+      </section>
+
+      <section id="intent" class="intent-panel" aria-labelledby="intent-title">
+        <div class="intent-intro">
+          <p class="section-number">03 / Price test</p>
+          <h2 id="intent-title">Would you buy it for USD 49?</h2>
+          <p>Use a public GitHub issue to answer at a real price. The issue is a purchase intent—not a payment, order, invoice, user account, or private support channel.</p>
+          <p class="privacy-mark">PUBLIC SURFACE<br>NO SENSITIVE DATA</p>
+        </div>
+
+        <form id="intent-form" novalidate>
+          <div class="field-grid">
+            <div class="field">
+              <label for="role">Your role</label>
+              <select id="role" name="role" required>
+                <option value="">Select one</option>
+                <option value="Founder">Founder</option>
+                <option value="CTO">CTO</option>
+                <option value="Engineer">Engineer</option>
+                <option value="Operations">Operations</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="team-size">Team size</label>
+              <select id="team-size" name="team_size" required>
+                <option value="">Select one</option>
+                <option value="2–5">2–5 people</option>
+                <option value="6–10">6–10 people</option>
+                <option value="11–20">11–20 people</option>
+              </select>
+            </div>
+            <div class="field field-wide">
+              <label for="incident-category">Most recent cost-incident category</label>
+              <select id="incident-category" name="incident_category" required>
+                <option value="">Select a category—never enter incident details</option>
+                <option value="Unexpected volume">Unexpected volume</option>
+                <option value="Retry or agent loop">Retry or agent loop</option>
+                <option value="Model or routing change">Model or routing change</option>
+                <option value="Unknown cost driver">Unknown cost driver</option>
+                <option value="No incident yet">No incident yet</option>
+              </select>
+            </div>
+          </div>
+
+          <fieldset>
+            <legend>Required acknowledgments</legend>
+            <label class="check-row">
+              <input id="price-ack" name="price_ack" type="checkbox" required>
+              <span>I intend to buy ASIK-FOUNDING-01 for USD 49 if delivered as described.</span>
+            </label>
+            <label class="check-row">
+              <input id="public-ack" name="public_ack" type="checkbox" required>
+              <span>I understand the next step is public and I will not add sensitive, provider, billing, customer, account, credential, or incident data.</span>
+            </label>
+          </fieldset>
+
+          <div id="form-error" class="form-error" role="alert" hidden></div>
+          <button class="button button-primary prepare-button" type="submit">Prepare public intent</button>
+
+          <section id="prepared-intent" class="prepared-intent" aria-labelledby="prepared-title" hidden>
+            <p class="section-number">Prepared locally</p>
+            <h3 id="prepared-title">Review before anything leaves this browser.</h3>
+            <pre id="intent-preview"></pre>
+            <div class="action-row">
+              <a id="github-intent-link" class="button button-primary" href="#" target="_blank" rel="noopener noreferrer">Review on GitHub</a>
+              <button id="copy-intent" class="button button-secondary" type="button">Copy issue text</button>
+            </div>
+            <p id="action-status" class="action-status" aria-live="polite"></p>
+          </section>
+        </form>
+
+        <noscript><p class="noscript">JavaScript is required to construct the bounded issue. No information has been sent.</p></noscript>
+      </section>
+
+      <section class="evidence" aria-labelledby="evidence-title">
+        <p class="section-number">04 / Evidence accounting</p>
+        <h2 id="evidence-title">A public issue is intent. Only settled money is revenue.</h2>
+        <div class="evidence-columns">
+          <div><strong>Counts as demand</strong><p>A non-team GitHub account posts the prepared issue, accepts USD 49, and keeps the issue open for a reply.</p></div>
+          <div><strong>Does not count</strong><p>Views, clicks, copies, drafts, stars, test issues, internal posts, vague interest, or deleted/duplicate issues.</p></div>
+          <div><strong>Current ledger</strong><p>Revenue: USD 0<br>Users: 0<br>Payments: 0</p></div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>AI Spend Incident Kit</span>
+      <span>ASIK-FOUNDING-01</span>
+      <span>No cookies · no analytics · no uploads</span>
+    </footer>
+
+    <script src="./intent.js"></script>
+  </body>
+</html>
