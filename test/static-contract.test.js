@@ -42,7 +42,7 @@ test("exposes only bounded select and acknowledgment inputs", () => {
 });
 
 test("states the fixed offer, truthful status, and privacy boundary", () => {
-  for (const required of ["ASIK-FOUNDING-01", "USD 49", "not deployed", "Revenue: USD 0", "No cookies", "NO SENSITIVE DATA"]) {
+  for (const required of ["ASIK-FOUNDING-01", "USD 49", "Public price experiment", "Revenue: USD 0", "No cookies", "NO SENSITIVE DATA"]) {
     assert.match(html, new RegExp(required, "i"));
   }
   assert.doesNotMatch(html, /verified by|provider-issued|audit-grade|production-ready|customer-proven|guarantees savings|guaranteed savings/i);
